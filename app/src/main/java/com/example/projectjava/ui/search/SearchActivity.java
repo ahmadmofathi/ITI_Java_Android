@@ -14,6 +14,7 @@ import com.example.projectjava.R;
 import com.example.projectjava.data.model.Meal;
 import com.example.projectjava.mvp.contract.SearchContract;
 import com.example.projectjava.mvp.presenter.SearchPresenter;
+import com.google.android.material.bottomnavigation.BottomNavigationView;
 
 import java.util.List;
 
@@ -42,7 +43,6 @@ public class SearchActivity extends AppCompatActivity implements SearchContract.
             @Override public void afterTextChanged(Editable s){}
         });
     }
-
     @Override
     public void showResults(List<Meal> meals) {
         recycler.setAdapter(new SearchAdapter(meals, this));

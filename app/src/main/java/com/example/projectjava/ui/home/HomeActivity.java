@@ -1,5 +1,6 @@
 package com.example.projectjava.ui.home;
 
+import android.content.Context;
 import android.content.Intent;
 import android.os.Bundle;
 import android.widget.ImageView;
@@ -14,6 +15,7 @@ import androidx.recyclerview.widget.RecyclerView;
 
 import com.bumptech.glide.Glide;
 import com.example.projectjava.R;
+import com.example.projectjava.data.model.Area;
 import com.example.projectjava.data.model.Category;
 import com.example.projectjava.data.model.Meal;
 import com.example.projectjava.mvp.contract.CategoriesContract;
@@ -23,9 +25,12 @@ import com.example.projectjava.mvp.presenter.HomePresenter;
 import com.example.projectjava.ui.auth.LoginActivity;
 import com.example.projectjava.ui.details.MealDetailsActivity;
 import com.example.projectjava.ui.favorites.FavoritesActivity;
+import com.example.projectjava.ui.plan.PlanActivity;
 import com.example.projectjava.ui.search.SearchActivity;
 import com.google.android.material.bottomnavigation.BottomNavigationView;
+import com.google.android.material.card.MaterialCardView;
 import com.google.firebase.auth.FirebaseAuth;
+import com.google.firebase.auth.FirebaseUser;
 
 import java.util.List;
 
@@ -34,12 +39,12 @@ public class HomeActivity extends AppCompatActivity
 
     private HomePresenter homePresenter;
     private CategoriesPresenter categoriesPresenter;
-    private RecyclerView mealsGrid;
+    private RecyclerView mealsGrid,areasRecycler;
     private ImageView mealImage;
     private TextView mealName;
     private RecyclerView recycler;
 
-    private Meal currentMeal; // ⭐ store meal here
+    private Meal currentMeal;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -51,6 +56,25 @@ public class HomeActivity extends AppCompatActivity
         mealImage = findViewById(R.id.mealImage);
         mealName = findViewById(R.id.mealName);
         recycler = findViewById(R.id.categoriesRecycler);
+        areasRecycler = findViewById(R.id.areasRecycler);
+
+        TextView userInitial = findViewById(R.id.userInitial);
+        MaterialCardView userBadge = findViewById(R.id.userBadge);
+
+        FirebaseUser user = FirebaseAuth.getInstance().getCurrentUser();
+
+        if (user != null && user.getEmail() != null) {
+
+            String email = user.getEmail().trim();
+
+            // First letter uppercase
+            String initial = email.substring(0, 1).toUpperCase();
+
+            userInitial.setText(initial);
+        }
+
+        areasRecycler.setLayoutManager(
+                new LinearLayoutManager(this, LinearLayoutManager.HORIZONTAL, false));
 
         recycler.setLayoutManager(
                 new LinearLayoutManager(this, LinearLayoutManager.HORIZONTAL, false));
@@ -62,7 +86,7 @@ public class HomeActivity extends AppCompatActivity
         // Load data
         homePresenter.loadRandomMeal();
         categoriesPresenter.loadCategories();
-
+        homePresenter.loadAreas();
         //Meals Grid
         mealsGrid = findViewById(R.id.mealsGrid);
         mealsGrid.setLayoutManager(new GridLayoutManager(this, 3));
@@ -98,6 +122,10 @@ public class HomeActivity extends AppCompatActivity
                 startActivity(new Intent(this, FavoritesActivity.class));
                 return true;
             }
+            else if (item.getItemId() == R.id.nav_plan) {
+                startActivity(new Intent(this, PlanActivity.class));
+                return true;
+            }
 
             else if (item.getItemId() == R.id.nav_logout) {
 
@@ -109,7 +137,17 @@ public class HomeActivity extends AppCompatActivity
             return false;
         });
     }
+    @Override
+    protected void onResume() {
+        super.onResume();
 
+        BottomNavigationView bottomNav = findViewById(R.id.bottomNav);
+        bottomNav.setSelectedItemId(R.id.nav_home);
+    }
+    @Override
+    public Context getContext() {
+        return this;
+    }
     @Override
     public void showMeal(Meal meal) {
 
@@ -129,6 +167,10 @@ public class HomeActivity extends AppCompatActivity
     @Override
     public void showCategories(List<Category> categories) {
         recycler.setAdapter(new CategoryAdapter(categories, this));
+    }
+    @Override
+    public void showAreas(List<Area> areas) {
+        areasRecycler.setAdapter(new AreaAdapter(areas, this));
     }
 
     @Override

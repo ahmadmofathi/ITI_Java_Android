@@ -14,6 +14,15 @@
         android:supportsRtl="true"
         android:theme="@style/Theme.ProjectJava">
         <activity
+            android:name=".ui.plan.PlanActivity"
+            android:exported="false" />
+        <activity
+            android:name=".ui.PlanActivity"
+            android:exported="false" />
+        <activity
+            android:name=".ui.areas.AreaMealsActivity"
+            android:exported="false" />
+        <activity
             android:name=".ui.auth.RegisterActivity"
             android:exported="false" />
         <activity

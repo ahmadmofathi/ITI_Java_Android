@@ -2,6 +2,7 @@ package com.example.projectjava.ui.details;
 
 import static android.content.ContentValues.TAG;
 
+import android.app.DatePickerDialog;
 import android.content.Intent;
 import android.net.Uri;
 import android.os.Bundle;
@@ -23,8 +24,11 @@ import android.widget.LinearLayout;
 
 import com.example.projectjava.data.db.DatabaseClient;
 import com.example.projectjava.data.db.FavoriteMeal;
+import com.example.projectjava.data.db.WeeklyPlan;
+import com.example.projectjava.utils.FlagUtils;
 import com.example.projectjava.utils.YouTubeUtils;
 import com.google.android.material.card.MaterialCardView;
+import com.google.android.material.dialog.MaterialAlertDialogBuilder;
 import com.google.firebase.auth.FirebaseAuth;
 import com.pierfrancescosoffritti.androidyoutubeplayer.core.player.PlayerConstants;
 import com.pierfrancescosoffritti.androidyoutubeplayer.core.player.views.YouTubePlayerView;
@@ -44,6 +48,10 @@ import android.webkit.WebSettings;
 import android.webkit.WebView;
 import android.webkit.WebViewClient;
 
+import java.util.Calendar;
+import java.text.SimpleDateFormat;
+import java.util.Locale;
+
 import java.lang.reflect.Field;
 
 import io.reactivex.rxjava3.annotations.NonNull;
@@ -51,13 +59,13 @@ import io.reactivex.rxjava3.annotations.NonNull;
 public class MealDetailsActivity extends AppCompatActivity implements DetailsContract.View {
 
     private ImageView image;
-    private TextView name, area, instructions;
+    private TextView name, area, instructions, areaFlag;
     private DetailsPresenter presenter;
     private LinearLayout ingredientsContainer;
     private WebView youtubeWebView;
     private MaterialCardView cardVideo;
     private boolean isFavorite = false;
-    private Button favoriteBtn;
+    private Button favoriteBtn, planBtn;
     private Meal currentMeal;
 
     @Override
@@ -68,9 +76,11 @@ public class MealDetailsActivity extends AppCompatActivity implements DetailsCon
         image = findViewById(R.id.detailsImage);
         name = findViewById(R.id.detailsName);
         area = findViewById(R.id.detailsArea);
+        areaFlag = findViewById(R.id.detailsFlag);
         instructions = findViewById(R.id.detailsInstructions);
         ingredientsContainer = findViewById(R.id.ingredientsContainer);
         favoriteBtn = findViewById(R.id.favoriteBtn);
+        planBtn = findViewById(R.id.planBtn);
 
         youtubeWebView = findViewById(R.id.youtubeWebView);
         cardVideo = findViewById(R.id.cardVideo);
@@ -81,6 +91,7 @@ public class MealDetailsActivity extends AppCompatActivity implements DetailsCon
 
         String mealId = getIntent().getStringExtra("MEAL_ID");
         presenter.loadMeal(mealId);
+
     }
 
     @Override
@@ -88,9 +99,17 @@ public class MealDetailsActivity extends AppCompatActivity implements DetailsCon
 
         name.setText(meal.getStrMeal());
         area.setText(meal.getStrArea());
+        String flag = FlagUtils.getFlag(meal.getStrArea());
+
+        if (flag.isEmpty()) {
+            areaFlag.setVisibility(View.GONE);
+        } else {
+            areaFlag.setText(flag);
+        }
         instructions.setText(meal.getStrInstructions());
         ingredientsContainer.removeAllViews();
         currentMeal = meal;
+        planBtn.setOnClickListener(v -> openDatePicker());
         String userId = FirebaseAuth.getInstance().getCurrentUser().getUid();
 
         isFavorite = DatabaseClient.getInstance(this)
@@ -168,6 +187,66 @@ public class MealDetailsActivity extends AppCompatActivity implements DetailsCon
                         Toast.LENGTH_SHORT).show();
             }
         });
+    }
+private void openDatePicker() {
+
+    Calendar calendar = Calendar.getInstance();
+
+    DatePickerDialog dialog = new DatePickerDialog(
+            this,
+            (view, year, month, dayOfMonth) -> {
+
+                Calendar selected = Calendar.getInstance();
+                selected.set(year, month, dayOfMonth);
+
+                Calendar today = Calendar.getInstance();
+                today.set(Calendar.HOUR_OF_DAY, 0);
+                today.set(Calendar.MINUTE, 0);
+                today.set(Calendar.SECOND, 0);
+                today.set(Calendar.MILLISECOND, 0);
+
+                if (selected.before(today)) {
+                    Toast.makeText(this,
+                            "You can only plan for today or future dates",
+                            Toast.LENGTH_SHORT).show();
+                    return;
+                }
+
+                SimpleDateFormat format =
+                        new SimpleDateFormat("yyyy-MM-dd", Locale.getDefault());
+
+                String selectedDate = format.format(selected.getTime());
+
+                savePlanForDate(selectedDate);
+            },
+            calendar.get(Calendar.YEAR),
+            calendar.get(Calendar.MONTH),
+            calendar.get(Calendar.DAY_OF_MONTH)
+    );
+
+    dialog.getDatePicker().setMinDate(System.currentTimeMillis());
+
+    dialog.show();
+}
+    private void savePlanForDate(String date) {
+
+        String userId = FirebaseAuth.getInstance().getCurrentUser().getUid();
+
+        WeeklyPlan plan = new WeeklyPlan(
+                userId,
+                date,
+                currentMeal.getIdMeal(),
+                currentMeal.getStrMeal(),
+                currentMeal.getStrMealThumb()
+        );
+
+        DatabaseClient.getInstance(this)
+                .weeklyPlanDao()
+                .insert(plan);
+
+        Toast.makeText(this,
+                "Planned for " + date,
+                Toast.LENGTH_SHORT).show();
     }
 
     @Override

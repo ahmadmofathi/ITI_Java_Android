@@ -1,6 +1,7 @@
 package com.example.projectjava.data.api;
 
 
+import com.example.projectjava.data.model.AreaResponse;
 import com.example.projectjava.data.model.CategoryResponse;
 import com.example.projectjava.data.model.MealResponse;
 
@@ -19,4 +20,8 @@ public interface MealApiService {
     Observable<MealResponse> getMealById(@Query("i") String id);
     @GET("filter.php")
     Observable<MealResponse> getMealsByCategory(@Query("c") String category);
+    @GET("list.php?a=list")
+    Observable<AreaResponse> getAreas();
+    @GET("filter.php")
+    Observable<MealResponse> getMealsByArea(@Query("a") String area);
 }

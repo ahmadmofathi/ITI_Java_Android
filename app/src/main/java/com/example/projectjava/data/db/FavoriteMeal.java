@@ -4,15 +4,14 @@ import androidx.annotation.NonNull;
 import androidx.room.Entity;
 import androidx.room.PrimaryKey;
 
-@Entity(tableName = "favorites")
+@Entity(tableName = "favorites",primaryKeys = {"idMeal", "userId"})
 public class FavoriteMeal {
-
-    @PrimaryKey
     @NonNull
     public String idMeal;
 
     public String name;
     public String thumb;
+    @NonNull
     public String userId;
 
     public FavoriteMeal(String idMeal, String name, String thumb, String userId) {

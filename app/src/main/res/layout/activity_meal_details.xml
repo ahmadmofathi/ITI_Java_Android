@@ -24,12 +24,28 @@
             android:textStyle="bold"
             android:layout_marginTop="12dp"/>
 
-        <TextView
-            android:id="@+id/detailsArea"
+        <LinearLayout
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            app:chipBackgroundColor="@color/brandPrimary"
-            android:textColor="@android:color/white"/>
+            android:orientation="horizontal"
+            android:gravity="center_vertical"
+            android:layout_marginTop="8dp">
+
+            <TextView
+                android:id="@+id/detailsFlag"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:textSize="22sp"
+                android:layout_marginEnd="6dp"/>
+
+            <TextView
+                android:id="@+id/detailsArea"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:textSize="16sp"
+                android:textStyle="bold"
+                android:textColor="@color/textSecondary"/>
+        </LinearLayout>
 
         <!-- Ingredients -->
         <TextView
@@ -60,13 +76,50 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"/>
 
-        <Button
-            android:id="@+id/favoriteBtn"
+        <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:text="Add to Favorites"
-            android:layout_marginTop="12dp"
-            android:layout_marginBottom="12dp"/>
+            android:orientation="horizontal"
+            android:layout_marginTop="16dp"
+            android:layout_marginBottom="12dp">
+
+            <!-- Favorite Button -->
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/favoriteBtn"
+                android:layout_width="0dp"
+                android:layout_weight="1"
+                android:layout_height="60dp"
+                android:text="Favorite"
+                android:textAllCaps="false"
+                app:cornerRadius="16dp"
+                app:icon="@android:drawable/btn_star_big_off"
+                app:iconPadding="6dp"
+                app:backgroundTint="@color/brandPrimary"
+                android:textColor="@android:color/white"/>
+
+            <!-- Spacing -->
+            <Space
+                android:layout_width="12dp"
+                android:layout_height="match_parent"/>
+
+            <!-- Plan Button -->
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/planBtn"
+                android:layout_width="0dp"
+                android:layout_weight="1"
+                android:layout_height="60dp"
+                android:text="Plan"
+                android:textAllCaps="false"
+                app:cornerRadius="16dp"
+                app:icon="@android:drawable/ic_menu_my_calendar"
+                app:iconTint="@color/brandPrimary"
+                app:iconPadding="6dp"
+                app:strokeWidth="2dp"
+                app:strokeColor="@color/brandPrimary"
+                app:backgroundTint="@android:color/transparent"
+                android:textColor="@color/brandPrimary"/>
+
+        </LinearLayout>
 
         <!-- Video Card -->
         <com.google.android.material.card.MaterialCardView

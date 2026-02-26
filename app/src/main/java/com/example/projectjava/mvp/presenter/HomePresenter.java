@@ -4,6 +4,7 @@ import com.example.projectjava.data.model.Meal;
 import com.example.projectjava.data.model.MealResponse;
 import com.example.projectjava.data.repo.MealRepository;
 import com.example.projectjava.mvp.contract.HomeContract;
+import com.example.projectjava.utils.DailyMealManager;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -26,15 +27,41 @@ public class HomePresenter implements HomeContract.Presenter {
 
     @Override
     public void loadRandomMeal() {
+
+        Meal savedMeal = DailyMealManager.getSavedMeal(view.getContext());
+
+        if (savedMeal != null) {
+            view.showMeal(savedMeal);
+            return;
+        }
+
         disposable.add(repo.getRandomMeal()
                 .subscribeOn(Schedulers.io())
                 .observeOn(AndroidSchedulers.mainThread())
                 .subscribe(response -> {
-                            view.showMeal(response.getMeals().get(0));
+
+                            Meal meal = response.getMeals().get(0);
+
+                            DailyMealManager.saveMeal(view.getContext(), meal);
+
+                            view.showMeal(meal);
+
                         }, throwable -> {
                             view.showError(throwable.getMessage());
                         }
                 ));
+    }
+
+    @Override
+    public void loadAreas() {
+        disposable.add(repo.getAreas()
+                .subscribeOn(Schedulers.io())
+                .observeOn(AndroidSchedulers.mainThread())
+                .subscribe(response -> {
+                    view.showAreas(response.getMeals());
+                }, throwable -> {
+                    view.showError(throwable.getMessage());
+                }));
     }
 
     @Override

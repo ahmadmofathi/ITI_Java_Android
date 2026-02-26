@@ -20,5 +20,5 @@
 
     <!-- Borders -->
     <color name="borderSoft">#E2E8F0</color>
-
+    <color name="dividerColor">#EAEFF5</color>
 </resources>

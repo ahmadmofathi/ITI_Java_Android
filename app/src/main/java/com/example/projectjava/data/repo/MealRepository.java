@@ -3,6 +3,7 @@ package com.example.projectjava.data.repo;
 
 import com.example.projectjava.data.api.MealApiService;
 import com.example.projectjava.data.api.RetrofitClient;
+import com.example.projectjava.data.model.AreaResponse;
 import com.example.projectjava.data.model.CategoryResponse;
 import com.example.projectjava.data.model.MealResponse;
 
@@ -28,5 +29,11 @@ public class MealRepository {
     }
     public Observable<MealResponse> getMealsByCategory(String category) {
         return api.getMealsByCategory(category);
+    }
+    public Observable<AreaResponse> getAreas() {
+        return api.getAreas();
+    }
+    public Observable<MealResponse> getMealsByArea(String area) {
+        return api.getMealsByArea(area);
     }
 }

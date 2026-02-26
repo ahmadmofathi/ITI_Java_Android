@@ -23,9 +23,19 @@ public class SearchPresenter implements SearchContract.Presenter {
                 .subscribeOn(Schedulers.io())
                 .observeOn(AndroidSchedulers.mainThread())
                 .subscribe(response -> {
-                    view.showResults(response.getMeals());
+
+                    if (response != null &&
+                            response.getMeals() != null &&
+                            !response.getMeals().isEmpty()) {
+
+                        view.showResults(response.getMeals());
+
+                    } else {
+                        view.showError("No meals found");
+                    }
+
                 }, throwable -> {
-                    view.showError(throwable.getMessage());
+                    view.showError("Search failed");
                 });
     }
 }

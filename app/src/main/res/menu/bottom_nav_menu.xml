@@ -5,7 +5,10 @@
         android:id="@+id/nav_home"
         android:title="Home"
         android:icon="@android:drawable/radiobutton_off_background" />
-
+    <item
+        android:id="@+id/nav_plan"
+        android:title="Plan"
+        android:icon="@android:drawable/ic_menu_my_calendar"/>
     <item
         android:id="@+id/nav_search"
         android:title="Search"
