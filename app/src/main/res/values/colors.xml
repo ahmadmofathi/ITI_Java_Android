@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <!-- Primary Brand (Fresh Blue) -->
+    <color name="brandPrimary">#3DA5F5</color>
+    <color name="brandPrimaryDark">#2C8CE0</color>
+    <color name="brandPrimaryLight">#E6F4FF</color>
+
+    <!-- Accent (Soft Red for Food) -->
+    <color name="brandAccent">#FF6B6B</color>
+    <color name="brandAccentLight">#FFECEC</color>
+
+    <!-- Backgrounds -->
+    <color name="backgroundMain">#F8FAFC</color>
+    <color name="backgroundCard">#FFFFFF</color>
+
+    <!-- Text -->
+    <color name="textPrimary">#1E293B</color>
+    <color name="textSecondary">#64748B</color>
+
+    <!-- Borders -->
+    <color name="borderSoft">#E2E8F0</color>
+
+</resources>

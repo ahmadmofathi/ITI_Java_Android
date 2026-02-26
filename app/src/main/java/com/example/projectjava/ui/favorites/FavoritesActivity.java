@@ -1,0 +1,40 @@
+package com.example.projectjava.ui.favorites;
+
+import android.os.Bundle;
+
+import androidx.appcompat.app.AppCompatActivity;
+import androidx.recyclerview.widget.LinearLayoutManager;
+import androidx.recyclerview.widget.RecyclerView;
+
+import com.example.projectjava.R;
+import com.example.projectjava.data.db.DatabaseClient;
+import com.example.projectjava.data.db.FavoriteMeal;
+import com.google.firebase.auth.FirebaseAuth;
+
+import java.util.List;
+
+public class FavoritesActivity extends AppCompatActivity {
+
+    RecyclerView recycler;
+
+    @Override
+    protected void onCreate(Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+        setContentView(R.layout.activity_favorites);
+
+        recycler = findViewById(R.id.favoritesRecycler);
+        recycler.setLayoutManager(new LinearLayoutManager(this));
+
+        loadFavorites();
+    }
+
+    private void loadFavorites() {
+        String userId = FirebaseAuth.getInstance().getCurrentUser().getUid();
+        List<FavoriteMeal> list =
+                DatabaseClient.getInstance(this)
+                        .favoriteDao()
+                        .getAll(userId);
+
+        recycler.setAdapter(new FavoritesAdapter(list, this));
+    }
+}
