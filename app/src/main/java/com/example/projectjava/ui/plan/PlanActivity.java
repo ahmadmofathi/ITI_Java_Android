@@ -16,6 +16,7 @@ import com.example.projectjava.data.db.DatabaseClient;
 import com.example.projectjava.data.db.WeeklyPlan;
 import com.example.projectjava.data.model.WeekDayItem;
 import com.example.projectjava.ui.home.WeekAdapter;
+import com.example.projectjava.utils.SessionManager;
 import com.google.firebase.auth.FirebaseAuth;
 
 import java.text.SimpleDateFormat;
@@ -39,7 +40,7 @@ public class PlanActivity extends AppCompatActivity {
         recycler = findViewById(R.id.weekRecycler);
         recycler.setLayoutManager(new LinearLayoutManager(this));
 
-        userId = FirebaseAuth.getInstance().getCurrentUser().getUid();
+        userId = SessionManager.getUserId();
         Button next = findViewById(R.id.nextWeekBtn);
         Button prev = findViewById(R.id.prevWeekBtn);
 

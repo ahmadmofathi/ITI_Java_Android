@@ -14,7 +14,7 @@ import java.util.Locale;
 public class DailyMealManager {
 
     private static String getPrefName() {
-        String uid = FirebaseAuth.getInstance().getCurrentUser().getUid();
+        String uid = SessionManager.getUserId();
         return "daily_meal_" + uid;
     }
     private static final String KEY_DATE = "saved_date";

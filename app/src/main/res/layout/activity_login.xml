@@ -86,7 +86,82 @@
                     app:cornerRadius="20dp"
                     app:backgroundTint="@color/brandPrimary"
                     android:textColor="@android:color/white"/>
+                <!-- Divider -->
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="20dp"
+                    android:layout_marginBottom="20dp"
+                    android:gravity="center"
+                    android:orientation="horizontal">
 
+                    <View
+                        android:layout_width="0dp"
+                        android:layout_height="1dp"
+                        android:layout_weight="1"
+                        android:background="@color/textSecondary"/>
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="OR"
+                        android:textColor="@color/textSecondary"
+                        android:layout_marginHorizontal="12dp"/>
+
+                    <View
+                        android:layout_width="0dp"
+                        android:layout_height="1dp"
+                        android:layout_weight="1"
+                        android:background="@color/textSecondary"/>
+                </LinearLayout>
+                <!-- Social Login Row -->
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="10dp"
+                    android:gravity="center"
+                    android:orientation="horizontal">
+
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/googleSignInBtn"
+                        android:layout_width="0dp"
+                        android:layout_height="56dp"
+                        android:layout_weight="1"
+                        android:text="Google"
+                        android:textAllCaps="false"
+                        app:cornerRadius="20dp"
+                        app:icon="@drawable/ic_google"
+                        app:iconGravity="textStart"
+                        app:iconPadding="12dp"
+                        app:iconTint="@null"
+                        app:strokeWidth="1dp"
+                        app:strokeColor="@color/textSecondary"
+                        app:backgroundTint="@android:color/white"
+                        android:textColor="@color/textPrimary"/>
+
+                    <Space
+                        android:layout_width="16dp"
+                        android:layout_height="wrap_content"/>
+
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/facebookSignInBtn"
+                        android:layout_width="0dp"
+                        android:layout_height="56dp"
+                        android:layout_weight="1"
+                        android:text="Facebook"
+                        app:icon="@drawable/ic_facebook"
+                        app:iconGravity="textStart"
+                        app:iconPadding="12dp"
+                        app:iconTint="@null"
+                        android:textAllCaps="false"
+                        android:textSize="14sp"
+                        app:cornerRadius="20dp"
+                        app:strokeWidth="1dp"
+                        app:strokeColor="@color/textSecondary"
+                        app:backgroundTint="@android:color/white"
+                        android:textColor="#1877F2"/>
+
+                </LinearLayout>
                 <!-- Register Button -->
                 <com.google.android.material.button.MaterialButton
                     android:id="@+id/registerBtn"
@@ -103,6 +178,18 @@
                     app:backgroundTint="@android:color/transparent"/>
 
             </LinearLayout>
+<!--        <com.google.android.material.button.MaterialButton-->
+<!--            android:id="@+id/guestBtn"-->
+<!--            android:text="Continue as Guest"-->
+<!--            android:layout_width="match_parent"-->
+<!--            android:layout_height="56dp"-->
+<!--            android:layout_marginTop="12dp"-->
+<!--            android:textAllCaps="false"-->
+<!--            android:textSize="16sp"-->
+<!--            app:cornerRadius="20dp"-->
+<!--            android:textColor="@color/brandPrimary"-->
+<!--            android:background="@android:color/transparent"-->
+<!--            app:backgroundTint="@android:color/transparent"/>-->
 
     </LinearLayout>
 

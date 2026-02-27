@@ -12,12 +12,10 @@
         android:label="@string/app_name"
         android:roundIcon="@mipmap/ic_launcher_round"
         android:supportsRtl="true"
-        android:theme="@style/Theme.ProjectJava">
+        android:theme="@style/Theme.ProjectJava"
+        android:name=".MammApplication">
         <activity
             android:name=".ui.plan.PlanActivity"
-            android:exported="false" />
-        <activity
-            android:name=".ui.PlanActivity"
             android:exported="false" />
         <activity
             android:name=".ui.areas.AreaMealsActivity"
@@ -28,6 +26,10 @@
         <activity
             android:name=".ui.auth.LoginActivity"
             android:exported="false" />
+        <activity
+            android:name="com.facebook.FacebookActivity"
+            android:configChanges="keyboard|keyboardHidden|screenLayout|screenSize|orientation"
+            android:label="@string/app_name" />
         <activity
             android:name=".ui.category.CategoryMealsActivity"
             android:exported="false" />
@@ -52,6 +54,14 @@
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
         </activity>
+    <meta-data
+        android:name="com.facebook.sdk.ApplicationId"
+        android:value="@string/facebook_app_id"/>
+
+    <meta-data
+        android:name="com.facebook.sdk.ClientToken"
+        android:value="@string/facebook_client_token"/>
     </application>
+
 
 </manifest>

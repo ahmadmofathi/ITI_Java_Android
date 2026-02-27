@@ -11,6 +11,7 @@ import androidx.recyclerview.widget.RecyclerView;
 import com.example.projectjava.R;
 import com.example.projectjava.data.db.DatabaseClient;
 import com.example.projectjava.data.db.FavoriteMeal;
+import com.example.projectjava.utils.SessionManager;
 import com.google.android.material.bottomnavigation.BottomNavigationView;
 import com.google.firebase.auth.FirebaseAuth;
 
@@ -34,7 +35,7 @@ public class FavoritesActivity extends AppCompatActivity {
         loadFavorites();
     }
     private void loadFavorites() {
-        String userId = FirebaseAuth.getInstance().getCurrentUser().getUid();
+        String userId = SessionManager.getUserId();
         List<FavoriteMeal> list =
                 DatabaseClient.getInstance(this)
                         .favoriteDao()

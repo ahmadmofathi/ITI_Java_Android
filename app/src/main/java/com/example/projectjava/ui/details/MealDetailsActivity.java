@@ -26,6 +26,7 @@ import com.example.projectjava.data.db.DatabaseClient;
 import com.example.projectjava.data.db.FavoriteMeal;
 import com.example.projectjava.data.db.WeeklyPlan;
 import com.example.projectjava.utils.FlagUtils;
+import com.example.projectjava.utils.SessionManager;
 import com.example.projectjava.utils.YouTubeUtils;
 import com.google.android.material.card.MaterialCardView;
 import com.google.android.material.dialog.MaterialAlertDialogBuilder;
@@ -110,7 +111,7 @@ public class MealDetailsActivity extends AppCompatActivity implements DetailsCon
         ingredientsContainer.removeAllViews();
         currentMeal = meal;
         planBtn.setOnClickListener(v -> openDatePicker());
-        String userId = FirebaseAuth.getInstance().getCurrentUser().getUid();
+        String userId = SessionManager.getUserId();
 
         isFavorite = DatabaseClient.getInstance(this)
                 .favoriteDao()
@@ -230,7 +231,7 @@ private void openDatePicker() {
 }
     private void savePlanForDate(String date) {
 
-        String userId = FirebaseAuth.getInstance().getCurrentUser().getUid();
+        String userId = SessionManager.getUserId();
 
         WeeklyPlan plan = new WeeklyPlan(
                 userId,
